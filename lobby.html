@@ -23,8 +23,8 @@
           <span class="cur cur-bp"><i>🪙</i> <b id="bp">1200</b></span>
           <span class="cur cur-silver"><i>🥈</i> <b id="silver">800</b></span>
           <span class="cur cur-ticket"><i>🎟</i> <b id="tickets">0</b></span>
-          <button type="button" id="adminPanelBtn" class="btn gold" style="display:none" onclick="window.sgCloud.openAdminDashboard()">🛡️ المطوّر</button>
-          <button type="button" class="btn" onclick="window.sgCloud.cloudLogout()">خروج</button>
+          <button type="button" id="adminPanelBtn" class="btn gold" style="display:none" onclick="window.sgCloud?.openAdminDashboard?.()">🛡️ المطوّر</button>
+          <button type="button" class="btn" onclick="window.sgCloud?.cloudLogout?.()">خروج</button>
         </div>
         <div class="brand">ألعاب الدراسة<small id="cloudStatusBadge">جاري الاتصال...</small></div>
       </div>
@@ -93,8 +93,8 @@
       <div class="exit-box">
         <h3>⚠️ تأكيد الخروج</h3>
         <div class="exit-btns">
-          <button class="btn red" onclick="confirmExitRound()">تأكيد</button>
-          <button class="btn gold" onclick="cancelExitRound()">إلغاء</button>
+          <button type="button" class="btn red" onclick="confirmExitRound()">تأكيد</button>
+          <button type="button" class="btn gold" onclick="cancelExitRound()">إلغاء</button>
         </div>
       </div>
     </div>
@@ -105,18 +105,18 @@
         <input id="authUsername" placeholder="اسم المستخدم">
         <input id="authPassword" type="password" placeholder="كلمة المرور">
         <div id="registerExtraFields" style="display:none;text-align:right">
-          <select id="regStage" onchange="onStageChanged('reg')">
+          <select id="regStage" onchange="window.onStageChanged?.('reg')">
             <option value="university">جامعي</option>
             <option value="primary">ابتدائي</option>
             <option value="preparatory">إعدادي</option>
             <option value="secondary">ثانوي</option>
           </select>
-          <select id="regDivision" onchange="onDivisionChanged('reg')"></select>
-          <div id="regCollegeWrap"><select id="regCollege" onchange="onCollegeChanged('reg')"></select></div>
+          <select id="regDivision" onchange="window.onDivisionChanged?.('reg')"></select>
+          <div id="regCollegeWrap"><select id="regCollege" onchange="window.onCollegeChanged?.('reg')"></select></div>
           <select id="regYear"></select>
         </div>
-        <button class="btn gold full" onclick="window.sgCloud.cloudLogin()">دخول ▶</button>
-        <button class="btn full" onclick="document.getElementById('registerExtraFields').style.display='block';window.onStageChanged('reg')">إنشاء حساب</button>
+        <button type="button" class="btn gold full" onclick="window.sgCloud?.cloudLogin?.()">دخول ▶</button>
+        <button type="button" class="btn full" onclick="document.getElementById('registerExtraFields').style.display='block';window.onStageChanged?.('reg')">إنشاء حساب</button>
       </div>
     </div>
 
@@ -134,10 +134,10 @@
             <div class="hp-row"><div class="hp-bar"><div class="hp-fill" id="hpFill" style="width:100%"></div><div class="hp-txt" id="hpTxt">100 / 100</div></div></div>
             <div style="text-align:center">صفحات الجولة: <b id="battlePages">0</b></div>
             <div class="battle-actions">
-              <button class="btn gold" onclick="addPage('study')">+ دراسة</button>
-              <button class="btn cyan" onclick="addPage('review')">+ مراجعة</button>
-              <button class="btn" onclick="returnToStudy()">اللوبي</button>
-              <button class="btn red" onclick="requestExitRound()">خروج</button>
+              <button type="button" class="btn gold" onclick="addPage('study')">+ دراسة</button>
+              <button type="button" class="btn cyan" onclick="addPage('review')">+ مراجعة</button>
+              <button type="button" class="btn" onclick="returnToStudy()">اللوبي</button>
+              <button type="button" class="btn red" onclick="requestExitRound()">خروج</button>
             </div>
           </div>
         </div>
@@ -148,7 +148,7 @@
       <div class="modal-inner">
         <div class="modal-head">
           <h2 id="modalTitle">...</h2>
-          <button class="close" onclick="closePanel()">✕ إغلاق</button>
+          <button type="button" class="close" onclick="closePanel()">✕ إغلاق</button>
         </div>
         <div id="modalBody"></div>
       </div>
@@ -157,5 +157,16 @@
 </div>
 
 <script src="./js/boot.js"></script>
+<script>
+  // تحقق احتياطي فقط إذا لم يقم boot.js بإخفاء شاشة الدخول بعد التحميل
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const intro = document.getElementById('intro');
+      if (intro && !intro.classList.contains('hide') && typeof window.sgCloud === 'undefined') {
+        intro.classList.add('hide');
+      }
+    }, 2500);
+  });
+</script>
 </body>
 </html>
