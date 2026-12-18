@@ -1,6 +1,6 @@
 {
-  "name": "Study Game",
-  "short_name": "StudyGame",
+  "name": "Study-Gaming-beta",
+  "short_name": "Study-Gaming-beta",
   "start_url": "index.html",
   "display": "fullscreen",
   "orientation": "landscape",
